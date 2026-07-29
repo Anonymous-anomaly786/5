@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Alina</title>
+<style>
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #ffd6ea;
+        overflow: hidden;
+    }
+    .screen {
+        display: none;
+        height: 100vh;
+        width: 100vw;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    /* PAGE 0 – SLIDE TO UNLOCK */
+    #page0 {
+        background: linear-gradient(135deg, #ff9acb, #ffd6ea);
+        position: relative;
+        color: #fff;
+        text-align: center;
+    }
+    #page0 h1 {
+        font-size: 2rem;
+        margin-top: 60px;
+        animation: fadeIn 1.5s ease;
+    }
+    #page0 h2 {
+        font-size: 1rem;
+        opacity: 0.9;
+        margin-bottom: 40px;
+        animation: fadeIn 2s ease;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .sparkle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: sparkleFloat 6s infinite ease-in-out;
+    }
+    @keyframes sparkleFloat {
+        0% { transform: translateY(0) scale(1); opacity: 0.8; }
+        50% { transform: translateY(-40px) scale(1.4); opacity: 1; }
+        100% { transform: translateY(0) scale(1); opacity: 0.8; }
+    }
+    .slider-track {
+        position: absolute;
+        bottom: 50px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 280px;
+        height: 45px;
+        border-radius: 30px;
+        background: rgba(255,255,255,0.25);
+        border: 1px solid rgba(255,255,255,0.6);
+        backdrop-filter: blur(6px);
+        overflow: hidden;
+    }
+    .slider-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 0.9rem;
+        color: #fff;
+        animation: shimmerText 2s infinite linear;
+    }
+    @keyframes shimmerText {
+        0% { opacity: 0.6; }
+        50% { opacity: 1; }
+        100% { opacity: 0.6; }
+    }
+    .slider-heart {
+        position: absolute;
+        top: 50%;
+        left: 8px;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ff66b3, #ff2f92);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        cursor: pointer;
+    }
+    .slider-heart::before {
+        content: "❤";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -52%);
+        color: #fff;
+        font-size: 1.3rem;
+    }
+
+    /* PAGE 1 – PIN SCREEN */
+    #page1 {
+        background: linear-gradient(135deg, #ff9acb, #ffd6ea);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+    #page1 h1 {
+        font-size: 1.8rem;
+        color: white;
+        margin-bottom: 5px;
+    }
+    #page1 h2 {
+        font-size: 1rem;
+        color: #fff;
+        opacity: 0.9;
+        margin-bottom: 20px;
+    }
+    #password-input {
+        font-size: 1.6rem;
+        padding: 10px;
+        width: 200px;
+        text-align: center;
+        border-radius: 12px;
+        border: 2px solid white;
+        background: rgba(255,255,255,0.4);
+        color: #fff;
+        margin-bottom: 20px;
+    }
+    #password-input.wrong {
+        animation: shake 0.4s ease;
+    }
+    @keyframes shake {
+        0% { transform: translateX(0); }
+        25% { transform: translateX(-8px); }
+        50% { transform: translateX(8px); }
+        75% { transform: translateX(-8px); }
+        100% { transform: translateX(0); }
+    }
+    .keypad {
+        display: grid;
+        grid-template-columns: repeat(3, 70px);
+        gap: 10px;
+    }
+    .key {
+        background: rgba(255,255,255,0.9);
+        border-radius: 50%;
+        padding: 18px;
+        text-align: center;
+        font-size: 1.4rem;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+    .blank { visibility: hidden; }
+    #hint {
+        margin-top: 20px;
+        font-size: 0.9rem;
+        color: #fff;
+        font-weight: bold;
+        display: none;
+    }
+
+    /* PAGE 2 – CARD FRONT */
+    #page2 {
+        background: #ffcce6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #page2 .card {
+        width: 70%;
+        max-width: 480px;
+        background: #ffe6f5;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        padding: 20px;
+        text-align: center;
+    }
+    #title-text {
+        font-size: 1.6rem;
+        font-weight: bold;
+        color: #b30059;
+        margin-bottom: 10px;
+    }
+    #bear {
+        width: 200px;
+        margin: 10px auto;
+        display: block;
+    }
+    #message-text {
+        font-size: 0.9rem;
+        color: #7a004d;
+        margin-top: 10px;
+    }
+    #open-btn {
+        margin-top: 15px;
+        padding: 10px 22px;
+        background: #ff66b3;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    /* PAGE 3 – INSIDE CARD */
+    #page3 {
+        background: #ffe6f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+    .card-inner {
+        width: 80%;
+        max-width: 700px;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        padding: 20px;
+        display: flex;
+        gap: 15px;
+    }
+    .card-column {
+        width: 50%;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        color: #5a0035;
+        white-space: pre-line;
+    }
+    #gifts-btn {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 22px;
+        background: #ff66b3;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    /* PAGE 4 – FINAL GIFT REVEAL */
+    #page4 {
+        background: #ffd6ea;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+    .gift-box-final {
+        width: 200px;
+        height: 160px;
+        background: #ff66b3;
+        border-radius: 12px;
+        position: relative;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        animation: bounceGift 1.4s ease;
+    }
+    @keyframes bounceGift {
+        0% { transform: translateY(0); }
+        40% { transform: translateY(-20px); }
+        100% { transform: translateY(0); }
+    }
+    .gift-lid-final {
+        width: 220px;
+        height: 40px;
+        background: #ff99cc;
+        border-radius: 12px;
+        position: absolute;
+        top: -40px;
+        left: -10px;
+        transition: transform 0.8s ease, opacity 0.8s ease;
+    }
+    .gift-ribbon-final {
+        width: 26px;
+        height: 160px;
+        background: #ffffffaa;
+        position: absolute;
+        left: 87px;
+        top: 0;
+    }
+    .final-message {
+        position: absolute;
+        top: 65%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 1.3rem;
+        color: #b30059;
+        text-align: center;
+        opacity: 0;
+        transition: opacity 1s ease;
+    }
+
+    /* Confetti */
+    #confetti-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 999;
+    }
+    .confetti {
+        position: absolute;
+        width: 8px;
+        height: 14px;
+        background: red;
+        opacity: 0.9;
+        animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+        0% { transform: translateY(-10vh) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<div id="confetti-container"></div>
+
+<!-- PAGE 0 -->
+<div id="page0" class="screen">
+    <div class="sparkle" style="left:10%; top:20%; animation-delay:0s;"></div>
+    <div class="sparkle" style="left:80%; top:30%; animation-delay:1s;"></div>
+    <div class="sparkle" style="left:50%; top:10%; animation-delay:2s;"></div>
+    <div class="sparkle" style="left:20%; top:70%; animation-delay:3s;"></div>
+    <div class="sparkle" style="left:75%; top:80%; animation-delay:4s;"></div>
+
+    <h1>Happy Birthday Alina 🎉</h1>
+    <h2>Slide to begin your birthday surprise</h2>
+
+    <div class="slider-track" id="slider-track">
+        <div class="slider-text">Slide to begin your birthday surprise 🎉</div>
+        <div class="slider-heart" id="slider-heart"></div>
+    </div>
+</div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="screen">
+    <h1>🎉 Happy Birthday Alina 🎉</h1>
+    <h2>Birthday Passcode Required</h2>
+
+    <input id="password-input" type="password" readonly>
+
+    <div class="keypad">
+        <div class="key">1</div>
+        <div class="key">2</div>
+        <div class="key">3</div>
+
+        <div class="key">4</div>
+        <div class="key">5</div>
+        <div class="key">6</div>
+
+        <div class="key">7</div>
+        <div class="key">8</div>
+        <div class="key">9</div>
+
+        <div class="blank"></div>
+        <div class="key">0</div>
+        <div class="blank"></div>
+    </div>
+
+    <div id="hint">Hint — The Most Beautiful Hijabi Was Born On This Day</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="screen">
+    <div class="card">
+        <div id="title-text">Happy Birthday Alina</div>
+        <img id="bear" src="https://copilot.microsoft.com/th/id/BCO.018c7126-0d75-4fc3-b7ed-c48589f7ce76.png">
+        <div id="message-text">
+            For 22 years, you've made the world a brighter place simply by being wonderfully you.
+            Here's to your best adventure yet. Happy 22nd!
+        </div>
+        <button id="open-btn">Open</button>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="screen">
+    <div class="card-inner">
+        <div class="card-column">
+To Alina 💗
+
+🤍 Some people take years to become important. You somehow managed it in just a few months, and I wouldn't change a single second of it.
+
+☀️ The world is a better place simply because you're in it. Never let anyone convince you otherwise.
+
+🌸 You walked into my life when I least expected it, and somehow made it brighter just by being you.
+
+🤍 I hope you always see in yourself what I see in you, because you're truly one of a kind.
+
+✨ I'm really lucky that life brought us together.
+        </div>
+        <div class="card-column">
+Happy 22nd Birthday, Alina!! 💗🎉
+
+It's honestly kind of crazy that we've only been good friends for a few months because it genuinely feels like I've known you for so much longer. I never expected someone to become such an important part of my life so quickly, but I'm so unbelievably glad you did. These past few months wouldn't have been the same without you, and I'm so glad you're in my life.
+
+Thank you for being you. Thank you for always making me laugh, for putting up with my nonsense, for matching my chaos, and for somehow making even the most ordinary days feel unforgettable. You've brought so much happiness into my life without even realizing it, and I'm so lucky to have you as my friend.
+
+I hope 22 brings you everything you've been wishing for and so much more. I hope it's filled with happiness, exciting opportunities, unforgettable memories, love, success, lots of money (because we're manifesting), and countless moments that make you smile. If anyone deserves the world, it's you.
+
+Please never change. Stay funny, stay weird, stay clumsy and cute, and stay unapologetically yourself. That's exactly the person I adore, and it's exactly why you're so special.
+
+I care about you so much, and I hope you never forget how appreciated you are. Thank you for becoming such an important person in my life in such a short amount of time. I honestly can't wait for all the memories we're still going to make together, because if these past few months are anything to go by, I know they'll be some of my favorites.
+
+Happy Birthday, old woman. 🤍 Welcome to 22. I hope this year is your best one yet, and I can't wait to see what chaos we get ourselves into next. Have the most amazing birthday. 🤍
+
+Uwais xxx 🤍
+        </div>
+    </div>
+    <button id="gifts-btn">Gifts</button>
+</div>
+
+<!-- PAGE 4 – FINAL GIFT -->
+<div id="page4" class="screen">
+    <div class="gift-box-final" id="gift-final">
+        <div class="gift-lid-final" id="gift-lid-final"></div>
+        <div class="gift-ribbon-final"></div>
+    </div>
+    <div class="final-message" id="final-message">Happy Birthday Alina 🤍</div>
+</div>
+
+<script>
+    // Show first page
+    document.getElementById("page0").style.display = "block";
+
+    // Confetti
+    function launchConfetti(burstCount = 80) {
+        const container = document.getElementById("confetti-container");
+        for (let i = 0; i < burstCount; i++) {
+            const conf = document.createElement("div");
+            conf.className = "confetti";
+            const colors = ["#ff66b3", "#ffcc00", "#66ccff", "#ff9966", "#cc66ff"];
+            conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            conf.style.left = Math.random() * 100 + "vw";
+            conf.style.animationDuration = (2 + Math.random() * 2) + "s";
+            container.appendChild(conf);
+            conf.addEventListener("animationend", () => conf.remove());
+        }
+    }
+
+    // Slide to unlock logic
+    const sliderTrack = document.getElementById("slider-track");
+    const sliderHeart = document.getElementById("slider-heart");
+    let isDragging = false;
+    let startX = 0;
+    let heartStartLeft = 0;
+
+    sliderHeart.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        const rect = sliderHeart.getBoundingClientRect();
+        heartStartLeft = rect.left - sliderTrack.getBoundingClientRect().left;
+        document.body.style.userSelect = "none";
+    });
+
+    document.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        const trackRect = sliderTrack.getBoundingClientRect();
+        let newLeft = heartStartLeft + (e.clientX - startX);
+        const maxLeft = trackRect.width - sliderHeart.offsetWidth - 8;
+        if (newLeft < 8) newLeft = 8;
+        if (newLeft > maxLeft) newLeft = maxLeft;
+        sliderHeart.style.left = newLeft + "px";
+    });
+
+    document.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        document.body.style.userSelect = "";
+
+        const trackRect = sliderTrack.getBoundingClientRect();
+        const heartRect = sliderHeart.getBoundingClientRect();
+        const progress = (heartRect.left - trackRect.left) / (trackRect.width - heartRect.width);
+
+        if (progress > 0.9) {
+            launchConfetti(120);
+            sliderTrack.style.transition = "opacity 0.6s ease";
+            sliderTrack.style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById("page0").style.display = "none";
+                document.getElementById("page1").style.display = "flex";
+            }, 700);
+        } else {
+            sliderHeart.style.transition = "left 0.3s ease";
+            sliderHeart.style.left = "8px";
+            setTimeout(() => {
+                sliderHeart.style.transition = "";
+            }, 300);
+        }
+    });
+
+    // PIN screen logic
+    const correctPassword = "300704";
+    const input = document.getElementById("password-input");
+    const keys = document.querySelectorAll(".key");
+    const hint = document.getElementById("hint");
+
+    keys.forEach(key => {
+        key.addEventListener("click", () => {
+            input.value += key.textContent;
+
+            if (input.value.length === correctPassword.length) {
+                if (input.value === correctPassword) {
+                    document.getElementById("page1").style.display = "none";
+                    document.getElementById("page2").style.display = "flex";
+                } else {
+                    hint.style.display = "block";
+                    input.classList.add("wrong");
+                    setTimeout(() => input.classList.remove("wrong"), 500);
+                    input.value = "";
+                }
+            }
+        });
+    });
+
+    // Open button -> Page 3 with confetti
+    document.getElementById("open-btn").addEventListener("click", () => {
+        launchConfetti(120);
+        document.getElementById("page2").style.display = "none";
+        document.getElementById("page3").style.display = "flex";
+    });
+
+    // Gifts button -> Page 4 gift reveal
+    document.getElementById("gifts-btn").addEventListener("click", () => {
+        document.getElementById("page3").style.display = "none";
+        document.getElementById("page4").style.display = "flex";
+
+        const lid = document.getElementById("gift-lid-final");
+        const finalMsg = document.getElementById("final-message");
+
+        setTimeout(() => {
+            lid.style.transform = "translateY(-70px) rotate(-10deg)";
+            lid.style.opacity = "0";
+            launchConfetti(120);
+        }, 500);
+
+        setTimeout(() => {
+            finalMsg.style.opacity = "1";
+        }, 1300);
+    });
+</script>
+
+</body>
+</html>
